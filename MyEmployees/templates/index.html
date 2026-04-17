@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% if user.is_staff %}
+<form hx-get="{% url 'list' %}" hx-target="#table-box" hx-select="#table-box" hx-trigger="input, change" class="uk-margin-bottom">
+    <div class="uk-grid-small" style="display:flex; gap:10px;">
+        <input name="search" placeholder="Поиск по имени..." class="uk-input" style="flex:1;">
+        <select name="filter" class="uk-select" style="width:150px">
+            <option value="">Все</option>
+            {% for p in positions %}
+            <option value="{{ p.id }}" {% if filter == "{{ p.id }}" %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+{% endif %}
+
+<div id="table-box">
+    <table class="uk-table uk-table-striped">
+        <thead>
+            <tr>
+                <th>ФИО сотрудника</th>
+                <th>Серия паспорта</th>
+                <th>Номер Паспорта</th>
+                <th>Адресс проживания</th>
+                <th>Компания</th>
+                <th>Должность</th>
+                <th>Дата начала работы</th>
+                <th>Стаж работы</th>
+                {% if user.is_staff %}
+                <th>Действия</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in employees %}
+            <tr>
+                <td>{{ e.employee_fio }}</td>
+                <td>{{ e.passport_series }}</td>
+                <td>{{ e.passport_number }}</td>
+                <td>{{ e.address.city.name}} {{ e.address.street.name }} д. {{ e.address.house }} кв. {{ e.address.appartment }}</td>
+                <td>{{ e.company.company_name }}</td>
+                <td>{{ e.position.name }}</td>
+                <td>{{ e.start_date }}</td>
+                <td>{{ e.work_duration }}</td>
+                {% if user.is_staff %}
+                <td>
+                    <a href="{% url 'edit' e.pk %}" class="uk-button uk-button-small uk-button-primary">Редактировать</a>
+                    {% if user.is_superuser %}
+                    <a href="{% url 'delete' e.pk %}" class="uk-button uk-button-small uk-button-danger" onclick="return confirm('Удалить?')">Удалить</a>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

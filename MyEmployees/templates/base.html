@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/static/logo.png">
+    <link rel="stylesheet" href="/static/css/uikit.min.css">
+    <script src="/static/js/htmx.min.js"></script>
+    <title>Мои сотрудники</title>
+</head>
+<body>
+    <nav class="uk-navbar-container uk-margin-bottom">
+        <div class="uk-container">
+            <a href="{% url 'list' %}" class="uk-navbar-item uk-logo">
+                <img src="{% static 'logo.png' %}" alt="Логотип" width="64px">
+                Мои сотрудники
+            </a>
+            <div class="uk-navbar-right">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'logout' %}" class="uk-button uk-button-danger">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="uk-button uk-button-primary">Войти</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    {% for m in messages %}
+    <div class="uk-alert-{{ m.tags }} uk-alert" uk-alert>{{ m }}</div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="uk-container">{% block content %}{% endblock %}</div>
+</body>
+</html>

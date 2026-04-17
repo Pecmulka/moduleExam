@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Редактирование сотрудника</h2>
+
+<form method="post" class="uk-forms-stacked uk-width-medium">
+    {% csrf_token %}
+    <label>ФИО <input name="name" value="{{ employees.employee_fio }}" class="uk-input uk-margin-small-bottom" required></label>
+    <label>Серия
+        <input name="series" type="text" inputmode="numeric" maxlength="4" minlength="4"
+               pattern="\d{4}" value="{{ employees.passport_series }}"
+               class="uk-input uk-margin-small-bottom" required placeholder="0000">
+    </label>
+    <label>Номер паспорта
+        <input name="number" type="text" inputmode="numeric" maxlength="6" minlength="6"
+               pattern="\d{6}" value="{{ employees.passport_number }}"
+               class="uk-input uk-margin-small-bottom" required placeholder="000000">
+    </label>
+    <label>Город
+        <select name="city" class="uk-select uk-margin-small-bottom">
+            {% for c in cities %}
+            <option value="{{ c.id }}" {% if c.id == employees.address.city_id %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Улица
+        <select name="street" class="uk-select uk-margin-small-bottom">
+            {% for s in streets %}
+            <option value="{{ s.id }}" {% if s.id == employees.address.street_id %}selected{% endif %}>{{ s.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Дом <input name="house_number" value="{{ employees.address.house }}" class="uk-input uk-margin-small-bottom" required></label>
+    <label>Квартира <input name="appartment" type="number" value="{{ employees.address.appartment }}"class="uk-input uk-margin-small-bottom"></label>
+    <label>Должность
+        <select name="position" class="uk-select uk-margin-small-bottom">
+            {% for p in positions %}
+            <option value="{{ p.id }}" {% if p.id == employees.position.id %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Дата приема <input name="start_date" type="date" value="{{ employees.start_date|date:'Y-m-d' }}" class="uk-input uk-margin-small-bottom" required></label>
+    <button type="submit" class="uk-button uk-button-primary">Изменить</button>
+</form>
+<a href="{% url 'list' %}" class="uk-button uk-button-primary uk-margin-top">Назад</a>
+{% endblock %}
